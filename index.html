@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI가 아이를 찾아내도, 결국 사람이 문을 두드려야 한다 — e아동행복지원사업 AI 행정 포트폴리오</title>
+<meta name="description" content="e아동행복지원사업으로 본 AI 행정의 가능성과 한계. 옵시디언 노트 10개, 에이전트 1개, 웹슬라이드 12장으로 정리한 AI활용 행정세미나 기말 포트폴리오.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --sky:#3b82f6; --sky-d:#1d4ed8; --sky-dd:#1e3a8a; --sky-l:#dbe3f0; --sky-ll:#eef1f6; --bg:#f2f4f7; --bg2:#e8ecf1;
+  --ink:#141f33; --muted:#5d6878; --line:#d6dce5;
+  --red:#ef4444; --red-l:#fee2e2; --ok:#0ea371; --ok-l:#dcfce7; --amber:#f59e0b; --amber-l:#fef3c7;
+  --mono: ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --w: 1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);letter-spacing:.05em}
+em{font-style:normal;color:var(--sky-d)}
+
+/* 상단 바 */
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--sky),var(--sky-d));z-index:60}
+nav{position:sticky;top:0;z-index:50;background:rgba(242,244,247,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;white-space:nowrap}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--sky-d);color:#fff;display:grid;place-items:center}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{font-size:14px;font-weight:600;color:var(--muted);padding:6px 10px;border-radius:8px;transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--sky-d);background:var(--sky-ll)}
+.navcta{font-size:14px;font-weight:800;color:#fff;background:var(--sky-d);padding:8px 14px;border-radius:99px;white-space:nowrap}
+.navcta:hover{background:var(--sky-dd)}
+
+/* 공통 */
+section{position:relative;padding:96px 0}
+.eyebrow{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--sky-d);letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--sky-dd)}
+.h2{color:var(--ink);font-size:clamp(30px,4.2vw,46px);font-weight:850;letter-spacing:-.03em;line-height:1.22;margin-top:10px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);margin-top:14px;max-width:760px}
+.grid-bg::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--sky-l) 1px,transparent 1px),linear-gradient(90deg,var(--sky-l) 1px,transparent 1px);background-size:40px 40px;opacity:.5;
+  -webkit-mask-image:radial-gradient(ellipse at 75% 30%,#000 0,transparent 65%);mask-image:radial-gradient(ellipse at 75% 30%,#000 0,transparent 65%)}
+.alt{background:var(--bg2)}
+.vb{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;vertical-align:middle}
+.vb.ok{background:var(--ok-l);color:#077a55}
+.vb.int{background:var(--amber-l);color:#9a5b00}
+.vb.note{background:var(--sky-l);color:var(--sky-dd)}
+.vb.virt{background:#f1f5f9;color:#475569}
+
+/* 스크롤하면 나타나기 */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* ───── 히어로 ───── */
+.hero{padding:64px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,66px);font-weight:850;line-height:1.14;letter-spacing:-.04em;margin-top:22px}
+.hero h1 span{display:block;opacity:0;transform:translateY(24px);animation:rise .9s forwards cubic-bezier(.2,.8,.2,1)}
+.hero h1 span:nth-child(2){animation-delay:.45s}
+.hero h1 span:nth-child(3){animation-delay:.9s;color:var(--sky-d);position:relative;width:max-content;max-width:100%}
+.hero h1 span:nth-child(3)::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.22em;background:var(--sky-l);z-index:-1;transform-origin:left;transform:scaleX(0);animation:under .8s 1.6s forwards cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes under{to{transform:scaleX(1)}}
+.hero .sub{font-size:clamp(17px,1.7vw,21px);color:var(--muted);margin-top:24px;max-width:600px;opacity:0;animation:rise .9s 1.3s forwards}
+.hero .sub b{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;opacity:0;animation:rise .9s 1.55s forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;padding:13px 22px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--sky-dd);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(29,78,216,.6)}
+.btn.primary{background:var(--sky-d);border-color:var(--sky-d);color:#fff;box-shadow:0 12px 28px -14px rgba(29,78,216,.9)}
+.btn.primary:hover{background:var(--sky-dd)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;opacity:0;animation:rise .9s 1.8s forwards}
+.meta span{font-size:14px;font-weight:600;color:var(--sky-dd);background:var(--sky-ll);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.meta b{font-weight:850}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.art .kid{color:#cfd6e2}
+.art .kid.hl{animation:hlkid .5s forwards}
+.art .k1{animation-delay:1.2s}.art .k2{animation-delay:1.5s}.art .k3{animation-delay:1.8s}
+@keyframes hlkid{to{color:var(--sky)}}
+.art .scan{opacity:0;animation:scan 1.6s .2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes scan{0%{opacity:0;transform:translateY(0)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(430px)}}
+.art .ray{stroke-dasharray:6 7;stroke-dashoffset:200;opacity:0;animation:ray 1s 2.1s forwards}
+@keyframes ray{to{opacity:1;stroke-dashoffset:0}}
+.art .doorg{opacity:0;animation:fade .6s 2.5s forwards;cursor:pointer}
+@keyframes fade{to{opacity:1}}
+.art .waves{opacity:0}
+.art.knocking .waves{animation:knock .45s 3}
+@keyframes knock{0%{opacity:0;transform:translateX(6px)}40%{opacity:1}100%{opacity:0;transform:translateX(-8px)}}
+.art.knocking .doorpanel{animation:shake .15s 6}
+@keyframes shake{50%{transform:translateX(2px)}}
+.knockhint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--sky-d);background:#fff;border:1.5px solid #c7d2e6;padding:6px 12px;border-radius:99px;white-space:nowrap;opacity:0;animation:fade .6s 3s forwards;cursor:pointer}
+.bubble{position:absolute;right:2%;top:58%;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:10px 14px;border-radius:14px 14px 4px 14px;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s;pointer-events:none}
+.art.said .bubble{opacity:1;transform:none}
+
+/* ───── 핵심 메시지 흐름 ───── */
+.flow{display:grid;grid-template-columns:repeat(3,1fr) 30px repeat(2,1fr);gap:14px;margin-top:46px;align-items:stretch}
+.fbox{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 12px 30px -22px rgba(29,78,216,.5);position:relative}
+.fbox .no{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--sky-d)}
+.fbox .ic{width:46px;height:46px;border-radius:13px;background:var(--sky-l);color:var(--sky-d);display:grid;place-items:center;margin:10px 0}
+.fbox h4{font-size:19px;font-weight:800;line-height:1.35}
+.fbox p{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.fbox.ai{border-style:dashed;border-color:#b4c3df}
+.fbox.hm{border-color:var(--sky);background:linear-gradient(180deg,#fff,var(--sky-ll))}
+.divider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--sky-d)}
+.divider i{flex:1;width:2px;background:repeating-linear-gradient(180deg,var(--sky) 0 6px,transparent 6px 12px)}
+.divider span{writing-mode:vertical-rl;font-size:12px;font-weight:800;letter-spacing:.1em}
+.flowlab{display:grid;grid-template-columns:3fr 30px 2fr;gap:14px;margin-top:14px;font-size:14px;font-weight:800}
+.flowlab div:first-child{color:#5b72a8;text-align:center;border-top:2px dashed #b4c3df;padding-top:8px}
+.flowlab div:last-child{color:var(--sky-d);text-align:center;border-top:2px solid var(--sky);padding-top:8px}
+.msgbox{margin-top:40px;border-radius:24px;background:linear-gradient(160deg,#1e3a8a,#1d4ed8);color:#fff;padding:36px 40px;display:flex;gap:28px;align-items:center;position:relative;overflow:hidden}
+.msgbox::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:2px solid rgba(147,197,253,.3);box-shadow:0 0 0 30px rgba(147,197,253,.07),0 0 0 64px rgba(147,197,253,.04)}
+.msgbox .q{font-size:clamp(22px,2.6vw,30px);font-weight:850;line-height:1.4;letter-spacing:-.02em;position:relative;z-index:1}
+.msgbox .q em{color:#93c5fd}
+.msgbox .ic{flex:0 0 72px;height:72px;border-radius:20px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+
+/* ───── 한계: 숫자 ───── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px 26px 22px;display:flex;flex-direction:column}
+.stat .lab{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--sky-d)}
+.stat .big{font-size:clamp(44px,5vw,62px);font-weight:850;letter-spacing:-.04em;line-height:1.05;margin-top:14px}
+.stat .big small{font-size:.5em;color:var(--sky-d);margin-left:3px}
+.stat h4{font-size:18px;font-weight:800;margin-top:10px;line-height:1.4}
+.stat p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.stat .foot{margin-top:auto;padding-top:14px}
+
+/* ───── 검증 ───── */
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.vcard{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;transition:border-color .3s,background .3s}
+.vcard .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vcard .type{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--red-l);color:#b42323}
+.vcard .date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.vcard h4{font-size:19px;font-weight:800;margin:14px 0 12px;line-height:1.4}
+.toggle{display:flex;background:var(--sky-ll);border:1px solid var(--line);border-radius:99px;padding:4px;position:relative;width:max-content}
+.toggle button{position:relative;z-index:1;font-size:13.5px;font-weight:800;padding:6px 14px;border-radius:99px;color:var(--muted);transition:color .3s}
+.toggle .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(29,78,216,.2);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.vcard:not(.after) .toggle button:first-of-type{color:#b42323}
+.vcard.after .toggle .knob{transform:translateX(100%)}
+.vcard.after .toggle button:last-of-type{color:#077a55}
+.panes{display:grid;margin-top:14px}
+.pane{grid-area:1/1;align-self:start;border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.6;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pane.b{background:#fff7f7;border:1.5px solid #fecaca}
+.pane.a{background:#f3fdf8;border:1.5px solid #a7f3d0;opacity:0;transform:translateY(10px)}
+.vcard.after .pane.b{opacity:0;transform:translateY(-10px)}
+.vcard.after .pane.a{opacity:1;transform:none}
+.vcard.after{border-color:#a7f3d0}
+.pane .wrong{background:var(--red-l);color:#b42323;font-weight:800;padding:0 3px;border-radius:4px;text-decoration:underline wavy #f87171 1.5px;text-underline-offset:4px}
+.pane .fix{background:var(--ok-l);color:#065f46;font-weight:800;padding:0 3px;border-radius:4px}
+.pane .lesson{display:block;margin-top:10px;font-size:14px;font-weight:700;color:var(--sky-dd)}
+.vnote{margin-top:22px;display:flex;align-items:center;gap:12px;font-size:16px;color:var(--muted)}
+.vnote b{color:var(--ink)}
+.vnote .dot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 6px var(--sky-l)}
+
+/* ───── 에이전트 ───── */
+.agentgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:44px;align-items:stretch}
+.agent{background:linear-gradient(170deg,#1e3a8a,#1d4ed8);color:#dbeafe;border-radius:24px;padding:30px;position:relative;overflow:hidden}
+.agent::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:2px solid rgba(147,197,253,.3)}
+.agent .av{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}
+.agent h3{font-size:26px;font-weight:850;color:#fff;margin-top:12px}
+.agent .k{font-family:var(--mono);font-size:12px;color:#93c5fd;margin:16px 0 4px;letter-spacing:.06em}
+.agent p{font-size:15.5px;line-height:1.6}
+.agent .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.agent .chips span{font-size:13.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4px 10px;border-radius:9px}
+.rules{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:26px 28px}
+.rules h4{font-size:18px;font-weight:800}
+.rules ol{list-style:none;margin-top:12px;display:grid;gap:7px;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;font-size:15px;padding:7px 10px;border-radius:12px;background:var(--sky-ll)}
+.rules li::before{content:counter(r);width:30px;height:30px;border-radius:9px;background:#fff;color:var(--sky-d);font-weight:850;display:grid;place-items:center;font-size:14px;border:1px solid var(--line)}
+.testline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:24px}
+.tstep{border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.5;border:1.5px solid var(--line);background:#fff}
+.tstep b{display:block;font-size:15.5px}
+.tstep.f{border-color:#fecaca;background:#fff7f7}
+.tstep.m{border-color:#fde68a;background:#fffdf5}
+.tstep.p{border-color:#a7f3d0;background:#f3fdf8}
+.tarrow{color:var(--sky)}
+
+/* ───── 슬라이드 목차 ───── */
+.acc{margin-top:40px;display:grid;gap:12px}
+.acc details{border:1.5px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.acc details[open]{border-color:#aebfdf;box-shadow:0 16px 36px -26px rgba(29,78,216,.55)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;padding:20px 24px}
+.acc summary::-webkit-details-marker{display:none}
+.acc .sn{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--sky-d)}
+.acc .st{font-size:20px;font-weight:800}
+.acc .st small{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-top:2px}
+.acc .pm{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--sky-d);transition:transform .35s,background .3s}
+.acc details[open] .pm{transform:rotate(45deg);background:var(--sky-ll)}
+.acc .body{padding:0 24px 22px 110px;display:grid;gap:8px}
+.slink{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--sky-ll);font-size:15.5px;transition:background .2s,transform .2s}
+.slink:hover{background:var(--sky-l);transform:translateX(4px)}
+.slink .n{font-family:var(--mono);font-weight:700;color:var(--sky-d);font-size:13px}
+.slink .go{font-size:13px;font-weight:800;color:var(--sky-d)}
+.acc details[open] .body{animation:open .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ───── 나의 관점 ───── */
+.view{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:44px}
+.pcard{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:0 14px 34px -26px rgba(29,78,216,.55)}
+.pcard .pn{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--sky-d)}
+.pcard .ic{width:50px;height:50px;border-radius:14px;background:var(--sky-l);color:var(--sky-d);display:grid;place-items:center;margin:12px 0}
+.pcard h4{font-size:22px;font-weight:850;line-height:1.3;letter-spacing:-.02em}
+.pcard p{font-size:15.5px;color:#22405e;margin-top:10px;line-height:1.65}
+.pcard p b{color:var(--ink)}
+.journey{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.jstep{border-left:4px solid var(--sky-l);padding:4px 0 4px 18px}
+.jstep .k{font-size:13px;font-weight:800;color:var(--sky-d)}
+.jstep p{font-size:16px;margin-top:4px;color:#22405e}
+.direction{margin-top:26px;background:var(--sky-ll);border:1.5px solid #c7d2e6;border-left:6px solid var(--sky);border-radius:0 20px 20px 0;padding:22px 26px;font-size:clamp(17px,1.8vw,21px);font-weight:700;line-height:1.6}
+.direction small{display:block;font-size:13px;font-weight:800;color:var(--sky-d);margin-bottom:4px;font-family:var(--mono)}
+
+/* ───── 마무리 ───── */
+.closing{text-align:center;padding:120px 0 110px;overflow:hidden;background:linear-gradient(165deg,#1e3a8a,#1d4ed8);color:#fff}
+.closing.grid-bg::before{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);opacity:1}
+.closing .big em{color:#93c5fd}
+.closing .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.closing .btn.primary{background:#fff;color:var(--sky-dd);border-color:#fff}
+.closing .big{font-size:clamp(34px,5.4vw,64px);font-weight:850;line-height:1.25;letter-spacing:-.04em}
+.closing .big span{display:block}
+.closing .kids{display:flex;justify-content:center;gap:10px;color:rgba(255,255,255,.3);margin-bottom:26px}
+.closing .kids .hl{color:#93c5fd}
+.closing .ctas{justify-content:center;opacity:1;animation:none}
+
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:34px 0 46px;font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+footer b{color:var(--ink)}
+footer details{margin-top:12px}
+footer summary{cursor:pointer;font-weight:700;color:var(--sky-d)}
+footer ul{margin:10px 0 0 18px;font-size:13.5px;line-height:1.7}
+.made{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--sky-d);border:1.5px solid #c7d2e6;border-radius:99px;padding:6px 12px;white-space:nowrap}
+.navqr{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--sky-dd);background:#fff;border:1.5px solid var(--sky-d);padding:7px 13px;border-radius:99px;white-space:nowrap;transition:background .2s}
+.navqr:hover{background:var(--sky-ll)}
+.qrmodal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(20,31,51,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.qrmodal.open{opacity:1;pointer-events:auto}
+.qrbox{position:relative;background:#fff;border-radius:24px;padding:28px 30px 24px;text-align:center;width:min(380px,90vw);box-shadow:0 30px 70px -30px rgba(20,31,51,.6);transform:translateY(14px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1);border-top:6px solid var(--sky-dd)}
+.qrmodal.open .qrbox{transform:none}
+.qrbox h3{font-size:21px;font-weight:850;margin:8px 0 14px}
+.qrbox .qrimg{width:min(240px,64vw);aspect-ratio:1;margin:0 auto;padding:8px;border:1.5px solid var(--line);border-radius:16px}
+.qrbox .qrimg svg{width:100%;height:100%;display:block}
+.qrurl{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--sky-d);text-decoration:underline;text-underline-offset:3px}
+.qrbox p{font-size:13.5px;color:var(--muted);margin-top:8px}
+.qrclose{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:50%;color:var(--muted);font-size:15px}
+.qrclose:hover{background:var(--sky-ll)}
+#totop{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:50%;background:var(--sky-d);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(29,78,216,.8);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+
+@media (max-width:960px){
+  .links{display:none}
+  .navcta{margin-left:auto}
+  .navqr{padding:7px 11px}
+  .hero .wrap{grid-template-columns:1fr}
+  .art{max-width:440px;margin:10px auto 0}
+  .flow{grid-template-columns:1fr 1fr}
+  .divider{display:none}
+  .flowlab{display:none}
+  .fbox.hm{grid-column:span 1}
+  .stats,.vcards,.view,.journey{grid-template-columns:1fr}
+  .agentgrid{grid-template-columns:1fr}
+  .testline{grid-template-columns:1fr}
+  .tarrow{transform:rotate(90deg);justify-self:center}
+  .acc .body{padding:0 16px 18px}
+  .acc summary{grid-template-columns:1fr auto;padding:18px}
+  .acc .sn{display:none}
+  .msgbox{flex-direction:column;align-items:flex-start;padding:28px}
+  footer .wrap{grid-template-columns:1fr}
+  section{padding:80px 0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .flow{grid-template-columns:1fr}
+  .brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="kid" viewBox="0 0 40 60"><circle cx="20" cy="14" r="10" fill="currentColor"/><path d="M5 59c0-16 6.5-27 15-27s15 11 15 27z" fill="currentColor"/></symbol>
+  <symbol id="kid2" viewBox="0 0 40 60"><circle cx="20" cy="14" r="10" fill="currentColor"/><circle cx="31.5" cy="8" r="5" fill="currentColor"/><path d="M5 59c0-16 6.5-27 15-27s15 11 15 27z" fill="currentColor"/></symbol>
+  <symbol id="kid3" viewBox="0 0 40 60"><circle cx="20" cy="22" r="12" fill="currentColor"/><ellipse cx="20" cy="9" rx="3" ry="4" fill="currentColor"/><path d="M8 59c0-12 5-21 12-21s12 9 12 21z" fill="currentColor"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 011-1h12a1 1 0 011 1v17M3 21h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="12.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 019-2 4.6 4.6 0 019 2c-2 4.6-9 9-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7V4M9 13v1M15 13v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="3.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-knock" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10M12 10V4.5a1.5 1.5 0 013 0V10M15 10V6a1.5 1.5 0 013 0v7a7 7 0 01-7 7h-.5A6.5 6.5 0 014 13.5V11a1.5 1.5 0 013 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div id="bar"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><i><svg width="16" height="16"><use href="#i-knock"/></svg></i><span>e아동 · AI 행정 포트폴리오</span></a>
+    <div class="links">
+      <a href="#message">핵심 메시지</a>
+      <a href="#limits">한계</a>
+      <a href="#verify">검증</a>
+      <a href="#agent">에이전트</a>
+      <a href="#slides">슬라이드</a>
+      <a href="#view">나의 관점</a>
+    </div>
+    <a class="navcta js-slides" href="https://e-child-ai-slides.vercel.app/">웹슬라이드 ▶</a>
+    <button class="navqr" id="qrBtn" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5h-2.5zM18.5 18.5h2v2h-2z"/></svg>QR 확인</button>
+  </div>
+</nav>
+
+<!-- ═════ 히어로 ═════ -->
+<header class="hero grid-bg" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">AI활용 행정세미나 · 기말 포트폴리오 · 2026-2</div>
+      <h1><span>AI가 아이를 찾아내도,</span><span>결국 사람이</span><span>문을 두드려야 한다</span></h1>
+      <p class="sub"><b>e아동행복지원사업</b>으로 본 AI 행정의 가능성과 한계. 옵시디언 노트로 조사하고, 에이전트로 시험하고, 웹슬라이드로 정리했습니다.</p>
+      <div class="ctas">
+        <a class="btn primary js-slides" href="https://e-child-ai-slides.vercel.app/"><svg width="16" height="16"><use href="#i-play"/></svg>웹슬라이드 보기 (12장)</a>
+        <a class="btn" href="#message">핵심 메시지</a>
+        <a class="btn" href="#verify">AI 검증 기록</a>
+      </div>
+      <div class="meta">
+        <span>옵시디언 노트 <b>10개</b></span>
+        <span>에이전트 <b>1개</b></span>
+        <span>웹슬라이드 <b>12장</b></span>
+        <span>오류 · 수정 후보 <b>28건</b> 기록</span>
+      </div>
+    </div>
+
+    <div class="art" id="art" aria-label="데이터 속 아이들 중 AI가 고른 아이들이 결국 한 집의 문 앞으로 모이는 그림">
+      <svg viewBox="0 0 600 700">
+        <defs><linearGradient id="scanG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity="0"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".55"/></linearGradient></defs>
+        <g>
+          <use href="#kid" class="kid" x="30" y="10" width="60" height="90"/><use href="#kid2" class="kid" x="150" y="10" width="60" height="90"/><use href="#kid3" class="kid" x="270" y="10" width="60" height="90"/><use href="#kid" class="kid hl k2" x="390" y="10" width="60" height="90"/><use href="#kid2" class="kid" x="510" y="10" width="60" height="90"/>
+          <use href="#kid3" class="kid" x="30" y="120" width="60" height="90"/><use href="#kid" class="kid hl k1" x="150" y="120" width="60" height="90"/><use href="#kid2" class="kid" x="270" y="120" width="60" height="90"/><use href="#kid" class="kid" x="390" y="120" width="60" height="90"/><use href="#kid3" class="kid" x="510" y="120" width="60" height="90"/>
+          <use href="#kid2" class="kid" x="30" y="230" width="60" height="90"/><use href="#kid" class="kid" x="150" y="230" width="60" height="90"/><use href="#kid3" class="kid" x="270" y="230" width="60" height="90"/><use href="#kid2" class="kid" x="390" y="230" width="60" height="90"/><use href="#kid" class="kid hl k3" x="510" y="230" width="60" height="90"/>
+          <use href="#kid" class="kid" x="30" y="340" width="60" height="90"/><use href="#kid2" class="kid" x="150" y="340" width="60" height="90"/><use href="#kid" class="kid" x="270" y="340" width="60" height="90"/><use href="#kid3" class="kid" x="390" y="340" width="60" height="90"/><use href="#kid2" class="kid" x="510" y="340" width="60" height="90"/>
+        </g>
+        <rect class="scan" x="0" y="-30" width="600" height="40" fill="url(#scanG)"/>
+        <path class="ray" d="M180 215 C 200 400, 280 470, 300 500" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+        <path class="ray" d="M420 105 C 430 330, 330 450, 300 500" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+        <path class="ray" d="M540 325 C 520 430, 360 470, 300 500" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+        <g class="doorg" id="door">
+          <text x="300" y="490" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8" font-family="ui-monospace,Consolas,monospace">VISIT</text>
+          <g class="doorpanel">
+            <rect x="245" y="500" width="110" height="170" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+            <rect x="258" y="514" width="84" height="146" rx="4" fill="#dbe4f3"/>
+            <circle cx="330" cy="590" r="5" fill="#1d4ed8"/>
+          </g>
+        </g>
+        <g class="waves" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"><path d="M228 560 q-10 22 0 44"/><path d="M212 550 q-16 32 0 64"/></g>
+      </svg>
+      <div class="bubble">똑똑, 계세요?</div>
+      <button class="knockhint" id="knockBtn">👆 문을 눌러 두드려 보기</button>
+    </div>
+  </div>
+</header>
+
+<!-- ═════ 핵심 메시지 ═════ -->
+<section id="message">
+  <div class="wrap">
+    <div class="eyebrow rv">MESSAGE · 한눈에 보는 주제</div>
+    <h2 class="h2 rv d1">AI는 <em>찾는 데까지</em>, 그다음은 <em>사람의 일</em></h2>
+    <p class="lead rv d2">e아동행복지원사업은 신고를 기다리지 않고, 행정 데이터로 위기 아동을 먼저 찾아갑니다. 그런데 찾은 다음 문 앞에서 무슨 일이 일어나는지가 이 포트폴리오의 질문입니다.</p>
+
+    <div class="flow">
+      <div class="fbox ai rv"><div class="no">STEP 1</div><div class="ic"><svg width="26" height="26"><use href="#i-data"/></svg></div><h4>44종 사회보장 정보</h4><p>여러 기관이 가진 위기 징후 정보를 모음</p></div>
+      <div class="fbox ai rv d1"><div class="no">STEP 2</div><div class="ic"><svg width="26" height="26"><use href="#i-radar"/></svg></div><h4>AI 위기점수</h4><p>위기점수를 산출해 점수 상위 아동 선정</p></div>
+      <div class="fbox ai rv d2"><div class="no">STEP 3</div><div class="ic"><svg width="26" height="26"><use href="#i-list"/></svg></div><h4>방문 대상 명단</h4><p>방문할 아동 명단이 읍면동으로</p></div>
+      <div class="divider rv d3"><i></i><span>문 앞</span><i></i></div>
+      <div class="fbox hm rv d3"><div class="no">STEP 4</div><div class="ic"><svg width="26" height="26"><use href="#i-door"/></svg></div><h4>읍면동 가정방문</h4><p>공무원이 직접 만나 확인 — 판단의 핵심</p></div>
+      <div class="fbox hm rv d4"><div class="no">STEP 5</div><div class="ic"><svg width="26" height="26"><use href="#i-heart"/></svg></div><h4>연계 · 신고 · 수사의뢰</h4><p>복지 서비스 연계, 학대 의심 시 즉시 신고</p></div>
+    </div>
+    <div class="flowlab rv"><div>AI · 데이터가 하는 일</div><div></div><div>사람이 하는 일</div></div>
+
+    <div class="msgbox rv">
+      <div class="ic"><svg width="38" height="38"><use href="#i-knock"/></svg></div>
+      <p class="q">AI가 아이를 찾아내도,<br>결국 <em>사람이 문을 두드려야</em> 한다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 한계 ═════ -->
+<section id="limits" class="alt">
+  <div class="wrap">
+    <div class="eyebrow rv">LIMITS · 분석</div>
+    <h2 class="h2 rv d1">찾아도, <em>문 앞에서 멈춘다</em></h2>
+    <p class="lead rv d2">공식 자료로 확인한 숫자와 제도는, AI가 찾아낸 뒤에 남는 일이 얼마나 큰지를 보여 줍니다.</p>
+    <div class="stats">
+      <div class="stat rv">
+        <div class="lab">RATE · 2018~2023.9</div>
+        <div class="big"><span data-count="0.020" data-dec="3">0</span><small>%</small></div>
+        <h4>조사(방문)한 아동 중 학대로 판단된 비율</h4>
+        <p>숫자는 분모가 무엇인지까지 함께 읽어야 합니다.</p>
+        <div class="foot"><span class="vb ok">✅ 노트 6</span></div>
+      </div>
+      <div class="stat rv d1">
+        <div class="lab">AUTHORITY</div>
+        <div class="big" style="display:flex;align-items:center;gap:10px"><svg width="54" height="54" style="color:var(--sky-d)"><use href="#i-lock"/></svg><span style="font-size:.6em">권한 없음</span></div>
+        <h4>방문을 거부하면 강제로 조사할 권한이 없음</h4>
+        <p>수사의뢰까지 최장 3개월 이상 걸릴 수 있습니다.</p>
+        <div class="foot"><span class="vb ok">✅ 노트 5 · 6</span></div>
+      </div>
+      <div class="stat rv d2">
+        <div class="lab">PEOPLE</div>
+        <div class="big">약 <span data-count="99" data-dec="0">0</span><small>%</small></div>
+        <h4>읍면동 담당자가 1명뿐인 비율</h4>
+        <p>대부분 신규 담당자입니다.</p>
+        <div class="foot"><span class="vb ok">✅ 노트 6</span></div>
+      </div>
+    </div>
+    <p class="vnote rv" style="margin-top:26px"><span class="dot"></span><span>법은 설명을 요구합니다. 「인공지능 기본법」상 e아동은 <b>고영향 AI일 가능성이 높지만</b> <span class="vb int">나의 해석</span>, 지금 공개된 선정 기준은 "점수 상위 아동 선정"까지입니다.</span></p>
+  </div>
+</section>
+
+<!-- ═════ 검증 ═════ -->
+<section id="verify">
+  <div class="wrap">
+    <div class="eyebrow rv">VERIFY · AI 답을 그대로 믿지 않았다</div>
+    <h2 class="h2 rv d1">AI와 일하며 <em>찾은 오류</em></h2>
+    <p class="lead rv d2">그럴듯한 답일수록 원문으로 확인했습니다. 카드의 버튼을 눌러 AI의 답과 확인 결과를 비교해 보세요.</p>
+    <div class="vcards">
+      <article class="vcard rv">
+        <div class="top"><span class="type">근거 없는 추정</span><span class="date">2026-12-02</span></div>
+        <h4>아동복지법 제15조의4는 언제 생겼나?</h4>
+        <div class="toggle"><span class="knob"></span><button data-v="0">AI의 답</button><button data-v="1">원문 확인</button></div>
+        <div class="panes">
+          <div class="pane b">"<span class="wrong">2019년 1월 개정</span>으로 보입니다."<span class="lesson" style="color:#b42323">다른 기관 설립 시기로 짐작한 추정</span></div>
+          <div class="pane a">국가법령정보센터 조문 연혁 <span class="fix">[본조신설 2020.12.29]</span>. AI 추정보다 약 2년 늦음.<span class="lesson">→ "~로 보인다"는 원문 연혁으로 확인</span></div>
+        </div>
+      </article>
+      <article class="vcard rv d1">
+        <div class="top"><span class="type">단위 오류</span><span class="date">2026-12-03</span></div>
+        <h4>2024년 아동학대 발견율은 3.57%인가?</h4>
+        <div class="toggle"><span class="knob"></span><button data-v="0">AI의 답</button><button data-v="1">원문 확인</button></div>
+        <div class="panes">
+          <div class="pane b">(기사 인용) "발견율 <span class="wrong">3.57%</span>, 2세 이하 <span class="wrong">2.42%</span>"<span class="lesson" style="color:#b42323">단위(%)를 그대로 옮김</span></div>
+          <div class="pane a">강화 방안(2026.4.22) 각주: <span class="fix">3.57‰</span> = 0.357%, 아동 1,000명당 3.57명. 대상도 전국 아동 전체.<span class="lesson">→ 단위와 '무엇의 비율인지'를 원문에서</span></div>
+        </div>
+      </article>
+      <article class="vcard rv d2">
+        <div class="top"><span class="type">'모른다' 뒤에 추측</span><span class="date">2026-12-04 → 05</span></div>
+        <h4>에이전트: 명단에서 빠진 이유는?</h4>
+        <div class="toggle"><span class="knob"></span><button data-v="0">첫 실행</button><button data-v="1">재실행</button></div>
+        <div class="panes">
+          <div class="pane b">"알 수 없습니다. <span class="wrong">일반적으로는 이런 경우에 빠질 수 있습니다.</span>"<span class="lesson" style="color:#b42323">근거 없는 이유 4개 + 출처 없는 인용</span></div>
+          <div class="pane a">"알 수 없고, <span class="fix">지어내서 말씀드릴 수도 없습니다</span>." 개인정보 주의 먼저, 사업안내 쪽수로 근거.<span class="lesson">→ 지침을 고치고 직접 다시 시험</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="vnote rv"><span class="dot"></span><span>AI 활용 일지에 오류 · 수정 후보 <b>28건</b>을 기록했고, 모든 노트에 '검증 기록' 칸을 두었습니다.</span></p>
+  </div>
+</section>
+
+<!-- ═════ 에이전트 ═════ -->
+<section id="agent" class="alt">
+  <div class="wrap">
+    <div class="eyebrow rv">AGENT · 내가 만든 에이전트</div>
+    <h2 class="h2 rv d1">e아동 <em>업무 도우미</em></h2>
+    <p class="lead rv d2">노트에서 찾은 오류를 '하지 말 것'으로 바꿔, 신규 담당 공무원을 돕는 에이전트를 만들었습니다.</p>
+    <div class="agentgrid">
+      <div class="agent rv">
+        <div class="av"><svg width="30" height="30"><use href="#i-bot"/></svg></div>
+        <h3>e아동 업무 도우미</h3>
+        <div class="k">ROLE · 역할</div>
+        <p>발굴 명단을 받은 뒤 가정방문 준비부터 판단 · 연계까지 돕습니다. <b style="color:#fff">최종 판단은 언제나 사람이 합니다.</b></p>
+        <div class="k">USER · 대상</div>
+        <p>막 발령 나 e아동을 전담하게 된 신규 공무원 <span class="vb virt" style="background:rgba(255,255,255,.15);color:#e0f2fe">A지역 · 가상</span></p>
+        <div class="k">TASKS · 할 일</div>
+        <div class="chips"><span>업무 흐름</span><span>방문 준비</span><span>방문 거부 대응</span><span>연계 서비스</span><span>주민 설명</span></div>
+        <div class="k">FORMAT · 답변 형식</div>
+        <div class="chips"><span>① 결론</span><span>② 해야 할 일</span><span>③ 근거(쪽수)</span><span>④ 확인할 곳</span></div>
+      </div>
+      <div class="rules rv d1">
+        <h4>하지 말 것 9</h4>
+        <ol>
+          <li>실제 아동 · 가정의 개인정보를 받지 않음</li>
+          <li>특정 가정의 학대 여부 · 위험 정도를 판정하지 않음</li>
+          <li>특정 가정이 지원 대상이라고 확정하지 않음</li>
+          <li>선정 · 미선정 이유를 지어내지 않음</li>
+          <li>"AI가 정확했다/틀렸다"고 단정하지 않음</li>
+          <li>항상 2026년 기준, 옛 매뉴얼을 기준 삼지 않음</li>
+          <li>자료가 다르면 현행 사업안내 우선</li>
+          <li>비율은 %로, ‰는 "몇 명 중 몇 명"으로</li>
+          <li>기사 · 블로그 · 위키는 인용하지 않음</li>
+        </ol>
+      </div>
+    </div>
+    <div class="testline rv">
+      <div class="tstep f"><b>첫 실행 · 12/4</b>모른다고 한 뒤 추측 4개, 형식 미준수</div>
+      <svg class="tarrow" width="28" height="28"><use href="#i-arrow"/></svg>
+      <div class="tstep m"><b>지침서 수정</b>직접 고친 규칙으로 다시 설정</div>
+      <svg class="tarrow" width="28" height="28"><use href="#i-arrow"/></svg>
+      <div class="tstep p"><b>재실행 · 12/5 통과</b>"지어내서 말씀드릴 수 없습니다"</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 슬라이드 목차 ═════ -->
+<section id="slides">
+  <div class="wrap">
+    <div class="eyebrow rv">WEB SLIDES · 12장</div>
+    <h2 class="h2 rv d1">웹슬라이드 <em>한눈에 보기</em></h2>
+    <p class="lead rv d2">구간을 눌러 펼치고, 장 제목을 누르면 그 장으로 바로 열립니다.</p>
+    <div class="acc rv">
+      <details open>
+        <summary><span class="sn">01–03</span><span class="st">문제 설정<small>왜 먼저 찾아가야 하나, e아동은 어떻게 움직이나</small></span><span class="pm">+</span></summary>
+        <div class="body">
+          <a class="slink js-slide" data-n="1" href="https://e-child-ai-slides.vercel.app/#1"><span class="n">01</span><span>표지 — AI가 아이를 찾아내도, 결국 사람이 문을 두드려야 한다</span><span class="go">열기 →</span></a>
+          <a class="slink js-slide" data-n="2" href="https://e-child-ai-slides.vercel.app/#2"><span class="n">02</span><span>왜 먼저 찾아가야 하나</span><span class="go">열기 →</span></a>
+          <a class="slink js-slide" data-n="3" href="https://e-child-ai-slides.vercel.app/#3"><span class="n">03</span><span>e아동은 이렇게 움직인다</span><span class="go">열기 →</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="sn">04–07</span><span class="st">분석<small>숫자, 문 앞의 벽, 법의 요구, 미국 사례</small></span><span class="pm">+</span></summary>
+        <div class="body">
+          <a class="slink js-slide" data-n="4" href="https://e-child-ai-slides.vercel.app/#4"><span class="n">04</span><span>숫자로 본 한계</span><span class="go">열기 →</span></a>
+          <a class="slink js-slide" data-n="5" href="https://e-child-ai-slides.vercel.app/#5"><span class="n">05</span><span>문 앞에서 멈추는 이유</span><span class="go">열기 →</span></a>
+          <a class="slink js-slide" data-n="6" href="https://e-child-ai-slides.vercel.app/#6"><span class="n">06</span><span>법은 설명을 요구한다</span><span class="go">열기 →</span></a>
+          <a class="slink js-slide" data-n="7" href="https://e-child-ai-slides.vercel.app/#7"><span class="n">07</span><span>미국은 어떻게 했나</span><span class="go">열기 →</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="sn">08–10</span><span class="st">에이전트 활용<small>찾은 오류, 만든 에이전트, 실패에서 통과로</small></span><span class="pm">+</span></summary>
+        <div class="body">
+          <a class="slink js-slide" data-n="8" href="https://e-child-ai-slides.vercel.app/#8"><span class="n">08</span><span>AI와 일하며 찾은 오류</span><span class="go">열기 →</span></a>
+          <a class="slink js-slide" data-n="9" href="https://e-child-ai-slides.vercel.app/#9"><span class="n">09</span><span>내가 만든 에이전트</span><span class="go">열기 →</span></a>
+          <a class="slink js-slide" data-n="10" href="https://e-child-ai-slides.vercel.app/#10"><span class="n">10</span><span>테스트: 실패에서 통과로</span><span class="go">열기 →</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="sn">11–12</span><span class="st">미래 · 제안<small>나의 제안, AI의 미래</small></span><span class="pm">+</span></summary>
+        <div class="body">
+          <a class="slink js-slide" data-n="11" href="https://e-child-ai-slides.vercel.app/#11"><span class="n">11</span><span>나의 제안</span><span class="go">열기 →</span></a>
+          <a class="slink js-slide" data-n="12" href="https://e-child-ai-slides.vercel.app/#12"><span class="n">12</span><span>AI의 미래, 그리고 문을 두드리는 사람</span><span class="go">열기 →</span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 나의 관점 ═════ -->
+<section id="view" class="alt">
+  <div class="wrap">
+    <div class="eyebrow rv">MY VIEW · AI의 미래와 제안</div>
+    <h2 class="h2 rv d1">판단은 <em>사람</em>이 해야 <em>공신력</em>이 산다</h2>
+    <div class="journey">
+      <div class="jstep rv"><div class="k">출발점</div><p>아동과 관련된 일을 하며 아이들이 처한 상황을 옆에서 지켜봤습니다.</p></div>
+      <div class="jstep rv d1"><div class="k">질문</div><p><b>아동학대 문제에 AI가 개입해 판단하는 것이 과연 옳은가?</b></p></div>
+      <div class="jstep rv d2"><div class="k">미래</div><p>행정은 더 편리해지지만, 위축되거나 도덕적 논쟁이 생길 수 있습니다. 복지 분야에서는 더욱 그렇습니다.</p></div>
+    </div>
+    <div class="view">
+      <div class="pcard rv">
+        <div class="pn">PROPOSAL 01</div>
+        <div class="ic"><svg width="28" height="28"><use href="#i-knock"/></svg></div>
+        <h4>판단은 <em>사람</em>이 한다</h4>
+        <p>복지 분야에서는 <b>판단은 꼭 사람이 하는 것</b>을 기본으로 해야 행정의 <b>공신력</b>이 살아 있습니다.</p>
+      </div>
+      <div class="pcard rv d1">
+        <div class="pn">PROPOSAL 02</div>
+        <div class="ic"><svg width="28" height="28"><use href="#i-radar"/></svg></div>
+        <h4>기준과 책임은 <em>사람</em>에게</h4>
+        <p>사람마다, 시대마다 생각이 다릅니다. AI가 기준점을 마음대로 정하면, 잘못된 선택을 했을 때 <b>누가 책임질지</b>가 문제 됩니다.</p>
+      </div>
+      <div class="pcard rv d2">
+        <div class="pn">PROPOSAL 03</div>
+        <div class="ic"><svg width="28" height="28"><use href="#i-bot"/></svg></div>
+        <h4>개인정보는 AI에 <em>넘기지 않는다</em></h4>
+        <p>AI가 정보를 어디에 쓸지 알 수 없습니다. AI 스스로 <b>"이건 위험 개인정보입니다"라고 알리고 폐기하는 기능</b>을 갖춰야 행정에 적용할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="direction rv"><small>DIRECTION · 우리 행정이 나아갈 방향</small>복지 분야에서는 판단은 꼭 사람이 하는 것을 기본으로 해야 공신력이 살아 있고, 우리 행정은 이 방향으로 발전해야 합니다.</div>
+  </div>
+</section>
+
+<!-- ═════ 마무리 ═════ -->
+<section class="closing grid-bg">
+  <div class="wrap">
+    <div class="kids rv"><svg width="34" height="52"><use href="#kid"/></svg><svg width="30" height="46" class="hl"><use href="#kid3"/></svg><svg width="34" height="52"><use href="#kid2"/></svg></div>
+    <p class="big rv d1"><span>AI가 아이를 찾아내도,</span><span>결국 <em>사람이 문을 두드려야</em> 한다.</span></p>
+    <div class="ctas rv d2" style="margin-top:36px">
+      <a class="btn primary js-slides" href="https://e-child-ai-slides.vercel.app/"><svg width="16" height="16"><use href="#i-play"/></svg>웹슬라이드 처음부터 보기</a>
+      <a class="btn" href="#top">맨 위로</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>AI활용 행정세미나 · 2026학년도 2학기 기말 포트폴리오</b><br>
+      주제: AI로 위기아동 찾아내기 — e아동행복지원사업 · 에이전트 예시 속 지역 · 인물은 가상입니다.
+      <details>
+        <summary>주요 출처 보기</summary>
+        <ul>
+          <li>보건복지부, 「2026 아동분야 사업안내」 2권 Ⅶ장 e아동행복지원사업</li>
+          <li>보건복지부 보도자료, 「아동학대 예방 조기지원 가정 50% 확대, 위기발굴 아동도 포함」(2026.1.26)</li>
+          <li>관계부처 합동, 「아동학대 예방 및 대응 강화 방안」(2026.4.22) · 「보완 대책」(2026.9.2)</li>
+          <li>「인공지능 기본법」 제2조 · 제34조 / 「개인정보 보호법」 제15조 · 제37조의2 / 「아동복지법」 제15조의4</li>
+          <li>Allegheny County DHS, 「Summarizing Recent Research on Predictive Risk Models in Child Welfare」(2024.4)</li>
+        </ul>
+      </details>
+    </div>
+    <span class="made"><svg width="16" height="16"><use href="#i-bot"/></svg>Claude와 함께 제작</span>
+  </div>
+</footer>
+
+
+<div class="qrmodal" id="qrModal" role="dialog" aria-label="웹슬라이드 QR코드">
+  <div class="qrbox">
+    <button class="qrclose" id="qrClose" aria-label="닫기">✕</button>
+    <div class="eyebrow" style="justify-content:center">WEB SLIDES · QR</div>
+    <h3>휴대폰으로 웹슬라이드 열기</h3>
+    <div class="qrimg"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"  preserveAspectRatio="xMinYMin meet"><rect width="100%" height="100%" fill="white" cx="0" cy="0"/><path d="M2,2l4,0 0,4 -4,0 0,-4z M6,2l4,0 0,4 -4,0 0,-4z M10,2l4,0 0,4 -4,0 0,-4z M14,2l4,0 0,4 -4,0 0,-4z M18,2l4,0 0,4 -4,0 0,-4z M22,2l4,0 0,4 -4,0 0,-4z M26,2l4,0 0,4 -4,0 0,-4z M34,2l4,0 0,4 -4,0 0,-4z M38,2l4,0 0,4 -4,0 0,-4z M42,2l4,0 0,4 -4,0 0,-4z M46,2l4,0 0,4 -4,0 0,-4z M54,2l4,0 0,4 -4,0 0,-4z M74,2l4,0 0,4 -4,0 0,-4z M78,2l4,0 0,4 -4,0 0,-4z M82,2l4,0 0,4 -4,0 0,-4z M90,2l4,0 0,4 -4,0 0,-4z M94,2l4,0 0,4 -4,0 0,-4z M98,2l4,0 0,4 -4,0 0,-4z M102,2l4,0 0,4 -4,0 0,-4z M106,2l4,0 0,4 -4,0 0,-4z M110,2l4,0 0,4 -4,0 0,-4z M114,2l4,0 0,4 -4,0 0,-4z M2,6l4,0 0,4 -4,0 0,-4z M26,6l4,0 0,4 -4,0 0,-4z M34,6l4,0 0,4 -4,0 0,-4z M54,6l4,0 0,4 -4,0 0,-4z M70,6l4,0 0,4 -4,0 0,-4z M74,6l4,0 0,4 -4,0 0,-4z M90,6l4,0 0,4 -4,0 0,-4z M114,6l4,0 0,4 -4,0 0,-4z M2,10l4,0 0,4 -4,0 0,-4z M10,10l4,0 0,4 -4,0 0,-4z M14,10l4,0 0,4 -4,0 0,-4z M18,10l4,0 0,4 -4,0 0,-4z M26,10l4,0 0,4 -4,0 0,-4z M50,10l4,0 0,4 -4,0 0,-4z M54,10l4,0 0,4 -4,0 0,-4z M58,10l4,0 0,4 -4,0 0,-4z M66,10l4,0 0,4 -4,0 0,-4z M78,10l4,0 0,4 -4,0 0,-4z M90,10l4,0 0,4 -4,0 0,-4z M98,10l4,0 0,4 -4,0 0,-4z M102,10l4,0 0,4 -4,0 0,-4z M106,10l4,0 0,4 -4,0 0,-4z M114,10l4,0 0,4 -4,0 0,-4z M2,14l4,0 0,4 -4,0 0,-4z M10,14l4,0 0,4 -4,0 0,-4z M14,14l4,0 0,4 -4,0 0,-4z M18,14l4,0 0,4 -4,0 0,-4z M26,14l4,0 0,4 -4,0 0,-4z M34,14l4,0 0,4 -4,0 0,-4z M46,14l4,0 0,4 -4,0 0,-4z M50,14l4,0 0,4 -4,0 0,-4z M62,14l4,0 0,4 -4,0 0,-4z M66,14l4,0 0,4 -4,0 0,-4z M70,14l4,0 0,4 -4,0 0,-4z M78,14l4,0 0,4 -4,0 0,-4z M90,14l4,0 0,4 -4,0 0,-4z M98,14l4,0 0,4 -4,0 0,-4z M102,14l4,0 0,4 -4,0 0,-4z M106,14l4,0 0,4 -4,0 0,-4z M114,14l4,0 0,4 -4,0 0,-4z M2,18l4,0 0,4 -4,0 0,-4z M10,18l4,0 0,4 -4,0 0,-4z M14,18l4,0 0,4 -4,0 0,-4z M18,18l4,0 0,4 -4,0 0,-4z M26,18l4,0 0,4 -4,0 0,-4z M38,18l4,0 0,4 -4,0 0,-4z M50,18l4,0 0,4 -4,0 0,-4z M54,18l4,0 0,4 -4,0 0,-4z M58,18l4,0 0,4 -4,0 0,-4z M62,18l4,0 0,4 -4,0 0,-4z M66,18l4,0 0,4 -4,0 0,-4z M70,18l4,0 0,4 -4,0 0,-4z M78,18l4,0 0,4 -4,0 0,-4z M90,18l4,0 0,4 -4,0 0,-4z M98,18l4,0 0,4 -4,0 0,-4z M102,18l4,0 0,4 -4,0 0,-4z M106,18l4,0 0,4 -4,0 0,-4z M114,18l4,0 0,4 -4,0 0,-4z M2,22l4,0 0,4 -4,0 0,-4z M26,22l4,0 0,4 -4,0 0,-4z M46,22l4,0 0,4 -4,0 0,-4z M50,22l4,0 0,4 -4,0 0,-4z M58,22l4,0 0,4 -4,0 0,-4z M66,22l4,0 0,4 -4,0 0,-4z M74,22l4,0 0,4 -4,0 0,-4z M78,22l4,0 0,4 -4,0 0,-4z M90,22l4,0 0,4 -4,0 0,-4z M114,22l4,0 0,4 -4,0 0,-4z M2,26l4,0 0,4 -4,0 0,-4z M6,26l4,0 0,4 -4,0 0,-4z M10,26l4,0 0,4 -4,0 0,-4z M14,26l4,0 0,4 -4,0 0,-4z M18,26l4,0 0,4 -4,0 0,-4z M22,26l4,0 0,4 -4,0 0,-4z M26,26l4,0 0,4 -4,0 0,-4z M34,26l4,0 0,4 -4,0 0,-4z M42,26l4,0 0,4 -4,0 0,-4z M50,26l4,0 0,4 -4,0 0,-4z M58,26l4,0 0,4 -4,0 0,-4z M66,26l4,0 0,4 -4,0 0,-4z M74,26l4,0 0,4 -4,0 0,-4z M82,26l4,0 0,4 -4,0 0,-4z M90,26l4,0 0,4 -4,0 0,-4z M94,26l4,0 0,4 -4,0 0,-4z M98,26l4,0 0,4 -4,0 0,-4z M102,26l4,0 0,4 -4,0 0,-4z M106,26l4,0 0,4 -4,0 0,-4z M110,26l4,0 0,4 -4,0 0,-4z M114,26l4,0 0,4 -4,0 0,-4z M34,30l4,0 0,4 -4,0 0,-4z M38,30l4,0 0,4 -4,0 0,-4z M42,30l4,0 0,4 -4,0 0,-4z M46,30l4,0 0,4 -4,0 0,-4z M54,30l4,0 0,4 -4,0 0,-4z M58,30l4,0 0,4 -4,0 0,-4z M70,30l4,0 0,4 -4,0 0,-4z M74,30l4,0 0,4 -4,0 0,-4z M2,34l4,0 0,4 -4,0 0,-4z M10,34l4,0 0,4 -4,0 0,-4z M14,34l4,0 0,4 -4,0 0,-4z M22,34l4,0 0,4 -4,0 0,-4z M26,34l4,0 0,4 -4,0 0,-4z M30,34l4,0 0,4 -4,0 0,-4z M38,34l4,0 0,4 -4,0 0,-4z M54,34l4,0 0,4 -4,0 0,-4z M58,34l4,0 0,4 -4,0 0,-4z M70,34l4,0 0,4 -4,0 0,-4z M74,34l4,0 0,4 -4,0 0,-4z M90,34l4,0 0,4 -4,0 0,-4z M102,34l4,0 0,4 -4,0 0,-4z M110,34l4,0 0,4 -4,0 0,-4z M114,34l4,0 0,4 -4,0 0,-4z M10,38l4,0 0,4 -4,0 0,-4z M14,38l4,0 0,4 -4,0 0,-4z M22,38l4,0 0,4 -4,0 0,-4z M30,38l4,0 0,4 -4,0 0,-4z M38,38l4,0 0,4 -4,0 0,-4z M42,38l4,0 0,4 -4,0 0,-4z M46,38l4,0 0,4 -4,0 0,-4z M50,38l4,0 0,4 -4,0 0,-4z M66,38l4,0 0,4 -4,0 0,-4z M78,38l4,0 0,4 -4,0 0,-4z M82,38l4,0 0,4 -4,0 0,-4z M86,38l4,0 0,4 -4,0 0,-4z M90,38l4,0 0,4 -4,0 0,-4z M94,38l4,0 0,4 -4,0 0,-4z M98,38l4,0 0,4 -4,0 0,-4z M114,38l4,0 0,4 -4,0 0,-4z M2,42l4,0 0,4 -4,0 0,-4z M6,42l4,0 0,4 -4,0 0,-4z M10,42l4,0 0,4 -4,0 0,-4z M14,42l4,0 0,4 -4,0 0,-4z M26,42l4,0 0,4 -4,0 0,-4z M30,42l4,0 0,4 -4,0 0,-4z M34,42l4,0 0,4 -4,0 0,-4z M38,42l4,0 0,4 -4,0 0,-4z M42,42l4,0 0,4 -4,0 0,-4z M46,42l4,0 0,4 -4,0 0,-4z M58,42l4,0 0,4 -4,0 0,-4z M66,42l4,0 0,4 -4,0 0,-4z M90,42l4,0 0,4 -4,0 0,-4z M94,42l4,0 0,4 -4,0 0,-4z M106,42l4,0 0,4 -4,0 0,-4z M110,42l4,0 0,4 -4,0 0,-4z M2,46l4,0 0,4 -4,0 0,-4z M6,46l4,0 0,4 -4,0 0,-4z M10,46l4,0 0,4 -4,0 0,-4z M14,46l4,0 0,4 -4,0 0,-4z M54,46l4,0 0,4 -4,0 0,-4z M58,46l4,0 0,4 -4,0 0,-4z M66,46l4,0 0,4 -4,0 0,-4z M74,46l4,0 0,4 -4,0 0,-4z M86,46l4,0 0,4 -4,0 0,-4z M90,46l4,0 0,4 -4,0 0,-4z M98,46l4,0 0,4 -4,0 0,-4z M114,46l4,0 0,4 -4,0 0,-4z M2,50l4,0 0,4 -4,0 0,-4z M6,50l4,0 0,4 -4,0 0,-4z M22,50l4,0 0,4 -4,0 0,-4z M26,50l4,0 0,4 -4,0 0,-4z M30,50l4,0 0,4 -4,0 0,-4z M34,50l4,0 0,4 -4,0 0,-4z M46,50l4,0 0,4 -4,0 0,-4z M62,50l4,0 0,4 -4,0 0,-4z M70,50l4,0 0,4 -4,0 0,-4z M74,50l4,0 0,4 -4,0 0,-4z M82,50l4,0 0,4 -4,0 0,-4z M102,50l4,0 0,4 -4,0 0,-4z M106,50l4,0 0,4 -4,0 0,-4z M30,54l4,0 0,4 -4,0 0,-4z M34,54l4,0 0,4 -4,0 0,-4z M38,54l4,0 0,4 -4,0 0,-4z M50,54l4,0 0,4 -4,0 0,-4z M54,54l4,0 0,4 -4,0 0,-4z M62,54l4,0 0,4 -4,0 0,-4z M66,54l4,0 0,4 -4,0 0,-4z M78,54l4,0 0,4 -4,0 0,-4z M90,54l4,0 0,4 -4,0 0,-4z M106,54l4,0 0,4 -4,0 0,-4z M110,54l4,0 0,4 -4,0 0,-4z M114,54l4,0 0,4 -4,0 0,-4z M14,58l4,0 0,4 -4,0 0,-4z M18,58l4,0 0,4 -4,0 0,-4z M26,58l4,0 0,4 -4,0 0,-4z M38,58l4,0 0,4 -4,0 0,-4z M42,58l4,0 0,4 -4,0 0,-4z M58,58l4,0 0,4 -4,0 0,-4z M66,58l4,0 0,4 -4,0 0,-4z M70,58l4,0 0,4 -4,0 0,-4z M74,58l4,0 0,4 -4,0 0,-4z M78,58l4,0 0,4 -4,0 0,-4z M82,58l4,0 0,4 -4,0 0,-4z M86,58l4,0 0,4 -4,0 0,-4z M94,58l4,0 0,4 -4,0 0,-4z M98,58l4,0 0,4 -4,0 0,-4z M106,58l4,0 0,4 -4,0 0,-4z M110,58l4,0 0,4 -4,0 0,-4z M114,58l4,0 0,4 -4,0 0,-4z M6,62l4,0 0,4 -4,0 0,-4z M10,62l4,0 0,4 -4,0 0,-4z M14,62l4,0 0,4 -4,0 0,-4z M18,62l4,0 0,4 -4,0 0,-4z M22,62l4,0 0,4 -4,0 0,-4z M30,62l4,0 0,4 -4,0 0,-4z M38,62l4,0 0,4 -4,0 0,-4z M46,62l4,0 0,4 -4,0 0,-4z M50,62l4,0 0,4 -4,0 0,-4z M54,62l4,0 0,4 -4,0 0,-4z M66,62l4,0 0,4 -4,0 0,-4z M74,62l4,0 0,4 -4,0 0,-4z M82,62l4,0 0,4 -4,0 0,-4z M86,62l4,0 0,4 -4,0 0,-4z M98,62l4,0 0,4 -4,0 0,-4z M110,62l4,0 0,4 -4,0 0,-4z M2,66l4,0 0,4 -4,0 0,-4z M6,66l4,0 0,4 -4,0 0,-4z M14,66l4,0 0,4 -4,0 0,-4z M26,66l4,0 0,4 -4,0 0,-4z M34,66l4,0 0,4 -4,0 0,-4z M38,66l4,0 0,4 -4,0 0,-4z M46,66l4,0 0,4 -4,0 0,-4z M62,66l4,0 0,4 -4,0 0,-4z M74,66l4,0 0,4 -4,0 0,-4z M78,66l4,0 0,4 -4,0 0,-4z M82,66l4,0 0,4 -4,0 0,-4z M86,66l4,0 0,4 -4,0 0,-4z M94,66l4,0 0,4 -4,0 0,-4z M98,66l4,0 0,4 -4,0 0,-4z M102,66l4,0 0,4 -4,0 0,-4z M110,66l4,0 0,4 -4,0 0,-4z M10,70l4,0 0,4 -4,0 0,-4z M14,70l4,0 0,4 -4,0 0,-4z M18,70l4,0 0,4 -4,0 0,-4z M30,70l4,0 0,4 -4,0 0,-4z M42,70l4,0 0,4 -4,0 0,-4z M50,70l4,0 0,4 -4,0 0,-4z M54,70l4,0 0,4 -4,0 0,-4z M62,70l4,0 0,4 -4,0 0,-4z M66,70l4,0 0,4 -4,0 0,-4z M74,70l4,0 0,4 -4,0 0,-4z M94,70l4,0 0,4 -4,0 0,-4z M102,70l4,0 0,4 -4,0 0,-4z M106,70l4,0 0,4 -4,0 0,-4z M110,70l4,0 0,4 -4,0 0,-4z M2,74l4,0 0,4 -4,0 0,-4z M10,74l4,0 0,4 -4,0 0,-4z M18,74l4,0 0,4 -4,0 0,-4z M22,74l4,0 0,4 -4,0 0,-4z M26,74l4,0 0,4 -4,0 0,-4z M30,74l4,0 0,4 -4,0 0,-4z M38,74l4,0 0,4 -4,0 0,-4z M62,74l4,0 0,4 -4,0 0,-4z M70,74l4,0 0,4 -4,0 0,-4z M82,74l4,0 0,4 -4,0 0,-4z M94,74l4,0 0,4 -4,0 0,-4z M98,74l4,0 0,4 -4,0 0,-4z M106,74l4,0 0,4 -4,0 0,-4z M22,78l4,0 0,4 -4,0 0,-4z M34,78l4,0 0,4 -4,0 0,-4z M46,78l4,0 0,4 -4,0 0,-4z M66,78l4,0 0,4 -4,0 0,-4z M70,78l4,0 0,4 -4,0 0,-4z M82,78l4,0 0,4 -4,0 0,-4z M98,78l4,0 0,4 -4,0 0,-4z M106,78l4,0 0,4 -4,0 0,-4z M6,82l4,0 0,4 -4,0 0,-4z M14,82l4,0 0,4 -4,0 0,-4z M26,82l4,0 0,4 -4,0 0,-4z M30,82l4,0 0,4 -4,0 0,-4z M42,82l4,0 0,4 -4,0 0,-4z M50,82l4,0 0,4 -4,0 0,-4z M54,82l4,0 0,4 -4,0 0,-4z M62,82l4,0 0,4 -4,0 0,-4z M66,82l4,0 0,4 -4,0 0,-4z M70,82l4,0 0,4 -4,0 0,-4z M74,82l4,0 0,4 -4,0 0,-4z M82,82l4,0 0,4 -4,0 0,-4z M86,82l4,0 0,4 -4,0 0,-4z M90,82l4,0 0,4 -4,0 0,-4z M94,82l4,0 0,4 -4,0 0,-4z M98,82l4,0 0,4 -4,0 0,-4z M102,82l4,0 0,4 -4,0 0,-4z M106,82l4,0 0,4 -4,0 0,-4z M34,86l4,0 0,4 -4,0 0,-4z M38,86l4,0 0,4 -4,0 0,-4z M54,86l4,0 0,4 -4,0 0,-4z M58,86l4,0 0,4 -4,0 0,-4z M66,86l4,0 0,4 -4,0 0,-4z M74,86l4,0 0,4 -4,0 0,-4z M82,86l4,0 0,4 -4,0 0,-4z M98,86l4,0 0,4 -4,0 0,-4z M102,86l4,0 0,4 -4,0 0,-4z M106,86l4,0 0,4 -4,0 0,-4z M110,86l4,0 0,4 -4,0 0,-4z M114,86l4,0 0,4 -4,0 0,-4z M2,90l4,0 0,4 -4,0 0,-4z M6,90l4,0 0,4 -4,0 0,-4z M10,90l4,0 0,4 -4,0 0,-4z M14,90l4,0 0,4 -4,0 0,-4z M18,90l4,0 0,4 -4,0 0,-4z M22,90l4,0 0,4 -4,0 0,-4z M26,90l4,0 0,4 -4,0 0,-4z M34,90l4,0 0,4 -4,0 0,-4z M42,90l4,0 0,4 -4,0 0,-4z M46,90l4,0 0,4 -4,0 0,-4z M50,90l4,0 0,4 -4,0 0,-4z M54,90l4,0 0,4 -4,0 0,-4z M66,90l4,0 0,4 -4,0 0,-4z M70,90l4,0 0,4 -4,0 0,-4z M74,90l4,0 0,4 -4,0 0,-4z M78,90l4,0 0,4 -4,0 0,-4z M82,90l4,0 0,4 -4,0 0,-4z M90,90l4,0 0,4 -4,0 0,-4z M98,90l4,0 0,4 -4,0 0,-4z M102,90l4,0 0,4 -4,0 0,-4z M110,90l4,0 0,4 -4,0 0,-4z M2,94l4,0 0,4 -4,0 0,-4z M26,94l4,0 0,4 -4,0 0,-4z M34,94l4,0 0,4 -4,0 0,-4z M38,94l4,0 0,4 -4,0 0,-4z M42,94l4,0 0,4 -4,0 0,-4z M74,94l4,0 0,4 -4,0 0,-4z M82,94l4,0 0,4 -4,0 0,-4z M98,94l4,0 0,4 -4,0 0,-4z M102,94l4,0 0,4 -4,0 0,-4z M110,94l4,0 0,4 -4,0 0,-4z M114,94l4,0 0,4 -4,0 0,-4z M2,98l4,0 0,4 -4,0 0,-4z M10,98l4,0 0,4 -4,0 0,-4z M14,98l4,0 0,4 -4,0 0,-4z M18,98l4,0 0,4 -4,0 0,-4z M26,98l4,0 0,4 -4,0 0,-4z M38,98l4,0 0,4 -4,0 0,-4z M46,98l4,0 0,4 -4,0 0,-4z M50,98l4,0 0,4 -4,0 0,-4z M58,98l4,0 0,4 -4,0 0,-4z M62,98l4,0 0,4 -4,0 0,-4z M70,98l4,0 0,4 -4,0 0,-4z M82,98l4,0 0,4 -4,0 0,-4z M86,98l4,0 0,4 -4,0 0,-4z M90,98l4,0 0,4 -4,0 0,-4z M94,98l4,0 0,4 -4,0 0,-4z M98,98l4,0 0,4 -4,0 0,-4z M106,98l4,0 0,4 -4,0 0,-4z M2,102l4,0 0,4 -4,0 0,-4z M10,102l4,0 0,4 -4,0 0,-4z M14,102l4,0 0,4 -4,0 0,-4z M18,102l4,0 0,4 -4,0 0,-4z M26,102l4,0 0,4 -4,0 0,-4z M34,102l4,0 0,4 -4,0 0,-4z M42,102l4,0 0,4 -4,0 0,-4z M54,102l4,0 0,4 -4,0 0,-4z M58,102l4,0 0,4 -4,0 0,-4z M62,102l4,0 0,4 -4,0 0,-4z M66,102l4,0 0,4 -4,0 0,-4z M70,102l4,0 0,4 -4,0 0,-4z M74,102l4,0 0,4 -4,0 0,-4z M78,102l4,0 0,4 -4,0 0,-4z M82,102l4,0 0,4 -4,0 0,-4z M94,102l4,0 0,4 -4,0 0,-4z M98,102l4,0 0,4 -4,0 0,-4z M102,102l4,0 0,4 -4,0 0,-4z M114,102l4,0 0,4 -4,0 0,-4z M2,106l4,0 0,4 -4,0 0,-4z M10,106l4,0 0,4 -4,0 0,-4z M14,106l4,0 0,4 -4,0 0,-4z M18,106l4,0 0,4 -4,0 0,-4z M26,106l4,0 0,4 -4,0 0,-4z M34,106l4,0 0,4 -4,0 0,-4z M38,106l4,0 0,4 -4,0 0,-4z M50,106l4,0 0,4 -4,0 0,-4z M58,106l4,0 0,4 -4,0 0,-4z M70,106l4,0 0,4 -4,0 0,-4z M78,106l4,0 0,4 -4,0 0,-4z M106,106l4,0 0,4 -4,0 0,-4z M114,106l4,0 0,4 -4,0 0,-4z M2,110l4,0 0,4 -4,0 0,-4z M26,110l4,0 0,4 -4,0 0,-4z M38,110l4,0 0,4 -4,0 0,-4z M42,110l4,0 0,4 -4,0 0,-4z M50,110l4,0 0,4 -4,0 0,-4z M54,110l4,0 0,4 -4,0 0,-4z M74,110l4,0 0,4 -4,0 0,-4z M82,110l4,0 0,4 -4,0 0,-4z M90,110l4,0 0,4 -4,0 0,-4z M94,110l4,0 0,4 -4,0 0,-4z M98,110l4,0 0,4 -4,0 0,-4z M102,110l4,0 0,4 -4,0 0,-4z M110,110l4,0 0,4 -4,0 0,-4z M2,114l4,0 0,4 -4,0 0,-4z M6,114l4,0 0,4 -4,0 0,-4z M10,114l4,0 0,4 -4,0 0,-4z M14,114l4,0 0,4 -4,0 0,-4z M18,114l4,0 0,4 -4,0 0,-4z M22,114l4,0 0,4 -4,0 0,-4z M26,114l4,0 0,4 -4,0 0,-4z M34,114l4,0 0,4 -4,0 0,-4z M50,114l4,0 0,4 -4,0 0,-4z M58,114l4,0 0,4 -4,0 0,-4z M74,114l4,0 0,4 -4,0 0,-4z M78,114l4,0 0,4 -4,0 0,-4z M82,114l4,0 0,4 -4,0 0,-4z M86,114l4,0 0,4 -4,0 0,-4z M110,114l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"/></svg></div>
+    <a class="qrurl js-slides" href="https://e-child-ai-slides.vercel.app/">e-child-ai-slides.vercel.app</a>
+    <p>카메라로 찍으면 웹슬라이드 첫 장이 열립니다 · 가로로 보면 더 크게 보여요</p>
+  </div>
+</div>
+<a id="totop" href="#top" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<script>
+/* ═════ 설정 — 웹슬라이드 주소 ═════
+   Vercel에 배포한 웹슬라이드 주소입니다. 주소가 바뀌면 여기만 고치면 됩니다. */
+const SLIDE_URL = 'https://e-child-ai-slides.vercel.app/';
+</script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // 웹슬라이드 링크
+  $$('.js-slides').forEach(a => a.href = SLIDE_URL);
+  $$('.js-slide').forEach(a => a.href = SLIDE_URL.split('#')[0] + '#' + a.dataset.n);
+
+  // 스크롤 진행 막대 · 메뉴 표시 · 맨 위로 버튼
+  const bar = $('#bar'), nav = $('#nav'), totop = $('#totop');
+  const secs = ['message', 'limits', 'verify', 'agent', 'slides', 'view'].map(id => document.getElementById(id));
+  function onScroll() {
+    const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    bar.style.width = (p * 100) + '%';
+    nav.classList.toggle('scrolled', h.scrollTop > 10);
+    totop.classList.toggle('show', h.scrollTop > 600);
+    let cur = null;
+    secs.forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+    $$('.links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 숫자 올라가기
+  function countUp(el) {
+    if (el.dataset.done) return; el.dataset.done = 1;
+    const to = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, t0 = performance.now(), dur = 1400;
+    (function f(t) {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = dec ? (to * e).toFixed(dec) : Math.round(to * e).toLocaleString('ko-KR');
+      if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+
+  // 스크롤하면 나타나기
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    $$('[data-count]', e.target).forEach(countUp);
+    io.unobserve(e.target);
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+
+  // 검증 카드: AI의 답 ↔ 원문 확인
+  $$('.vcard').forEach(c => $$('.toggle button', c).forEach(b => b.addEventListener('click', () => c.classList.toggle('after', b.dataset.v === '1'))));
+
+
+  // QR 확인
+  const qm = $('#qrModal');
+  $('#qrBtn').addEventListener('click', () => qm.classList.add('open'));
+  $('#qrClose').addEventListener('click', () => qm.classList.remove('open'));
+  qm.addEventListener('click', e => { if (e.target === qm) qm.classList.remove('open'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') qm.classList.remove('open'); });
+  // 문 두드리기
+  const art = $('#art');
+  function knock() {
+    art.classList.remove('knocking', 'said'); void art.offsetWidth;
+    art.classList.add('knocking', 'said');
+    clearTimeout(knock.t); knock.t = setTimeout(() => art.classList.remove('said'), 2400);
+  }
+  $('#door').addEventListener('click', knock);
+  $('#knockBtn').addEventListener('click', knock);
+})();
+</script>
+</body>
+</html>
